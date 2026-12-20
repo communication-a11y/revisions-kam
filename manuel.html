@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c21f32">
+<meta name="robots" content="noindex">
+<title>Mode d'emploi – Révisions CM2</title>
+<meta property="og:title" content="Mode d'emploi de l'application de révisions CM2">
+<meta property="og:description" content="Installer l'application, mettre le prénom de votre enfant et suivre son travail.">
+<meta property="og:image" content="https://communication-a11y.github.io/revisions-kam/icone-512.png">
+<link rel="icon" href="icone-192.png">
+<style>
+@font-face { font-family: "Andika"; src: url(fonts/andika-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Andika"; src: url(fonts/andika-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Cursive"; src: url(fonts/cursive.woff2) format("woff2"); font-display: swap; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fdfcf7; color: #26304d; font: 18px/1.6 "Andika", system-ui, sans-serif; }
+.manuel { max-width: 940px; margin: 0 auto; padding: 32px 20px 64px; }
+h1, h2 { font-family: "Cursive", cursive; font-weight: 400; color: #c21f32; line-height: 1.3; margin: 0; }
+h1 { font-size: 38px; }
+h2 { font-size: 29px; margin-bottom: 12px; }
+h3 { font-size: 20px; color: #1c3f94; margin: 0 0 8px; }
+p { margin: 0 0 14px; }
+a { color: #1c3f94; }
+ol, ul { margin: 0 0 14px; padding-left: 24px; }
+li { margin-bottom: 8px; }
+section { border-top: 2px solid #d9d4ef; margin-top: 40px; padding-top: 32px; }
+.ouvrir { display: inline-block; background: #1c3f94; color: #fff; text-decoration: none; border-radius: 8px; padding: 13px 24px; font-weight: 700; margin: 6px 0 10px; }
+.adresse { font-size: 15px; color: #5d6170; overflow-wrap: break-word; word-wrap: break-word; }
+.important { background: #fff6d6; border: 2px dashed #f0b400; border-radius: 8px; padding: 12px 16px; }
+figure { margin: 0; }
+figcaption { font-size: 15px; line-height: 1.4; color: #5d6170; margin-top: 8px; }
+.tel { width: 100%; max-width: 270px; margin: 20px auto 0; }
+.tel img { display: block; width: 100%; height: auto; border: 7px solid #2b2d38; border-radius: 24px; }
+.dessin { background: #fff; border: 2px solid #d9d4ef; border-radius: 12px; padding: 14px; margin: 14px 0; max-width: 400px; }
+.ligne { display: flex; align-items: center; padding: 9px 10px; border-radius: 8px; line-height: 1.3; }
+.ligne svg, .ligne img { flex: none; width: 30px; height: 30px; margin-right: 12px; }
+.ligne.cible { background: #eef1fb; outline: 3px solid #f0b400; font-weight: 700; }
+.ligne + .ligne { margin-top: 8px; }
+.mention { font-size: 14px; color: #5d6170; margin: 10px 0 0; }
+@media (min-width: 760px) {
+  .cote { display: flex; align-items: flex-start; }
+  .cote > .txt { flex: 1; min-width: 0; padding-right: 44px; }
+  .cote > .tel { flex: none; width: 270px; margin: 0; }
+  .deux { display: flex; }
+  .deux > * { flex: 1; min-width: 0; }
+  .deux > * + * { margin-left: 36px; }
+}
+@media (max-width: 759px) { .deux > * + * { margin-top: 30px; } h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<main class="manuel">
+<h1>Réviser les leçons du CM2</h1>
+<p>Cette application reprend les leçons du cahier de CM2 B, avec des exercices pour chacune. Elle a été faite pour Kamelia, et votre enfant peut s'en servir librement. C'est gratuit et sans inscription.</p>
+<a class="ouvrir" href="./">Ouvrir l'application</a>
+<p class="adresse">communication-a11y.github.io/revisions-kam</p>
+
+<section id="installer">
+<h2>Installer l'application</h2>
+<p>Faites la première ouverture avec internet. Ensuite, l'application marche aussi sans connexion.</p>
+<div class="deux">
+<div>
+<h3>Sur Android</h3>
+<ol>
+<li>Ouvrez cette page dans <b>Chrome</b>, puis touchez « Ouvrir l'application ».</li>
+<li>Touchez les trois points en haut à droite.</li>
+<li>Touchez « Ajouter à l'écran d'accueil ».</li>
+<li>Ouvrez l'application depuis sa nouvelle icône.</li>
+</ol>
+<div class="dessin" aria-hidden="true">
+<div class="ligne"><svg viewBox="0 0 30 30"><g fill="#26304d"><circle cx="15" cy="6" r="2.6"/><circle cx="15" cy="15" r="2.6"/><circle cx="15" cy="24" r="2.6"/></g></svg>Menu de Chrome</div>
+<div class="ligne cible"><svg viewBox="0 0 30 30" fill="none" stroke="#26304d" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="3" width="16" height="24" rx="3"/><path d="M15 10v10M10 15h10"/></svg>Ajouter à l'écran d'accueil</div>
+<p class="mention">Dessin : l'aspect varie un peu selon l'appareil.</p>
+</div>
+</div>
+<div>
+<h3>Sur iPhone ou iPad</h3>
+<ol>
+<li>Ouvrez cette page dans <b>Safari</b>, puis touchez « Ouvrir l'application ».</li>
+<li>Touchez le bouton Partager, un carré avec une flèche vers le haut.</li>
+<li>Faites défiler et touchez « Sur l'écran d'accueil ».</li>
+<li>Ouvrez l'application depuis sa nouvelle icône.</li>
+</ol>
+<div class="dessin" aria-hidden="true">
+<div class="ligne"><svg viewBox="0 0 30 30" fill="none" stroke="#0a67d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12H6v15h18V12h-4M15 19V3M10 8l5-5 5 5"/></svg>Partager</div>
+<div class="ligne cible"><svg viewBox="0 0 30 30" fill="none" stroke="#26304d" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="4" width="22" height="22" rx="5"/><path d="M15 10v10M10 15h10"/></svg>Sur l'écran d'accueil</div>
+<p class="mention">Dessin : l'aspect varie un peu selon l'appareil.</p>
+</div>
+</div>
+</div>
+<p class="important"><b>Sur iPhone et iPad, ne sautez pas l'installation.</b> Si l'application reste dans Safari, l'appareil peut effacer les progrès après une semaine sans visite. Passez toujours par l'icône.</p>
+<div class="dessin"><div class="ligne"><img src="icone-192.png" alt="" style="width:56px;height:56px;border-radius:13px">Voici l'icône à chercher sur votre écran d'accueil.</div></div>
+</section>
+
+<section id="prenom">
+<h2>Mettre le prénom de votre enfant</h2>
+<ol>
+<li>Tout en bas de l'écran d'accueil, touchez « Espace parent ».</li>
+<li>Choisissez un code à 4 chiffres et gardez-le pour vous. Il protège les réglages et les progrès.</li>
+<li>Descendez jusqu'à « Réglages », écrivez le prénom, puis touchez « Enregistrer ».</li>
+</ol>
+<p>Le titre « Révisions de Kamelia » ne change pas, c'est normal.</p>
+<div class="deux">
+<figure class="tel"><img src="manuel/code.jpg" width="560" height="631" loading="lazy" alt="Écran de l'Espace parent qui demande un code à 4 chiffres"><figcaption>Le code, la première fois.</figcaption></figure>
+<figure class="tel"><img src="manuel/prenom.jpg" width="560" height="1091" loading="lazy" alt="Réglages de l'Espace parent avec le prénom Awa"><figcaption>Le prénom, dans les réglages.</figcaption></figure>
+</div>
+</section>
+
+<section id="accueil"><div class="cote"><div class="txt">
+<h2>Choisir un cahier</h2>
+<p>Chaque matière a son cahier : français, maths, histoire-géo, sciences, vivre ensemble et anglais.</p>
+<p>La barre en bas de la couverture montre combien de leçons sont maîtrisées. Les étoiles s'ajoutent au fil des progrès.</p>
+<p>L'encadré jaune « À revoir aujourd'hui » rassemble les questions ratées les jours précédents. Commencer par là est une bonne habitude.</p>
+</div><figure class="tel"><img src="manuel/accueil.jpg" width="560" height="1091" loading="lazy" alt="Écran d'accueil avec les cahiers et l'encadré À revoir aujourd'hui"><figcaption>L'écran d'accueil d'Awa, notre exemple.</figcaption></figure></div></section>
+
+<section id="lecon"><div class="cote"><div class="txt">
+<h2>Relire la leçon</h2>
+<p>L'enfant commence par « Je retiens ». C'est la leçon du cahier, remise au propre.</p>
+<p>En dessous, « Écouter la leçon » la lit à voix haute.</p>
+</div><figure class="tel"><img src="manuel/lecon.jpg" width="560" height="1091" loading="lazy" alt="Leçon sur le cercle, partie Je retiens"><figcaption>La leçon sur le cercle.</figcaption></figure></div></section>
+
+<section id="exercices"><h2>Faire les exercices</h2>
+<p>Il y a quatre niveaux, du plus simple au plus difficile. Il faut 70 % de bonnes réponses pour ouvrir le suivant.</p>
+<p>Quand l'enfant se trompe, l'application donne la bonne réponse et rappelle la règle. La question lui est reposée à partir du lendemain.</p>
+<div class="deux">
+<figure class="tel"><img src="manuel/niveaux.jpg" width="560" height="1091" loading="lazy" alt="Les quatre niveaux d'une leçon : Je découvre, Je m'entraîne, Je me perfectionne, Défi"><figcaption>Les quatre niveaux. Ici, le dernier est encore fermé.</figcaption></figure>
+<figure class="tel"><img src="manuel/erreur.jpg" width="560" height="1450" loading="lazy" alt="Exercice raté avec la bonne réponse et le rappel de la règle"><figcaption>Après une erreur : la réponse et la règle.</figcaption></figure>
+</div></section>
+
+<section id="examen"><div class="cote"><div class="txt">
+<h2>Passer l'examen de la semaine</h2>
+<p>Chaque lundi, un nouvel examen pose 20 questions prises dans toutes les matières. Le bouton est sous les cahiers.</p>
+<p>L'enfant peut le recommencer. Les examens des semaines passées restent disponibles dans « Mes examens passés ».</p>
+</div><figure class="tel"><img src="manuel/examen.jpg" width="560" height="1091" loading="lazy" alt="Bouton Examen de la semaine sous les cahiers"><figcaption>Le bouton de l'examen, sous les cahiers.</figcaption></figure></div></section>
+
+<section id="suivre"><div class="cote"><div class="txt">
+<h2>Suivre son travail</h2>
+<p>L'Espace parent montre le temps de travail de la semaine, les scores par leçon, les résultats des examens et les dernières séries.</p>
+<p>Ces informations restent sur votre appareil : personne d'autre ne les voit. Si vous changez d'appareil, la progression repart de zéro.</p>
+</div><figure class="tel"><img src="manuel/examens.jpg" width="560" height="1091" loading="lazy" alt="Espace parent : résultats des examens et dernières séries"><figcaption>Résultats d'exemple dans l'Espace parent.</figcaption></figure></div></section>
+
+<section id="souci">
+<h2>En cas de souci</h2>
+<h3>On n'entend pas la voix</h3>
+<p>Vérifiez le volume et, sur iPhone ou iPad, le mode silencieux.</p>
+<h3>Une nouvelle leçon n'apparaît pas</h3>
+<p>Les leçons s'ajoutent au fil du cahier et arrivent toutes seules. Fermez l'application, puis rouvrez-la avec internet.</p>
+<h3>Une leçon semble contenir une erreur</h3>
+<p>Fiez-vous au cahier et au maître, et signalez-la à la personne qui vous a envoyé ce lien.</p>
+<a class="ouvrir" href="./">Ouvrir l'application</a>
+</section>
+</main>
+</body>
+</html>
