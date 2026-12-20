@@ -1,7 +1,7 @@
 // Garde l'application disponible hors ligne. La version change à chaque nouvelle leçon.
 var CACHE = "kam-__VERSION__";
 var FICHIERS = ["./", "index.html", "style.css", "app.js", "lecons.js", "manifest.webmanifest",
-  "icone-192.png", "icone-512.png", "fonts/andika-400.woff2", "fonts/andika-700.woff2", "fonts/cursive.woff2"];
+  "icone-180.png", "icone-192.png", "icone-512.png", "fonts/andika-400.woff2", "fonts/andika-700.woff2", "fonts/cursive.woff2"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FICHIERS); }).then(function () { return self.skipWaiting(); }));
 });

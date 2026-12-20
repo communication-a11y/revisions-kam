@@ -91,7 +91,7 @@ p { margin: 0 0 calc(var(--pas) / 2); }
 .cahier .motif { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; }
 .cahier .etiquette { position: absolute; top: 18px; left: 26px; right: 14px; background: #fff; color: var(--encre);
   border-radius: 6px; padding: 6px 12px 8px; box-shadow: 0 2px 0 rgba(0,0,0,.12); line-height: 1.25; }
-.cahier .etiquette .nom { font-family: "Cursive", cursive; color: var(--rouge); font-size: 24px; line-height: 1.3; display: block; white-space: nowrap; overflow: hidden; }
+.cahier .etiquette .nom { font-family: "Cursive", cursive; color: var(--rouge); font-size: 24px; line-height: 1.3; display: block; white-space: nowrap; overflow: hidden; padding-bottom: 5px; }
 .cahier .etiquette .eleve { display: block; font-size: 13px; color: var(--crayon); border-top: 1px dotted #b9b6c9; margin-top: 3px; padding-top: 2px; }
 .cahier .icone { position: absolute; left: 50%; top: 52%; transform: translate(-42%, -38%); width: 34%; height: auto; }
 .cahier .jauge { position: absolute; left: 22px; right: 14px; bottom: 14px; font-size: 14px; line-height: 1.2; font-weight: 700; }
@@ -228,3 +228,45 @@ p { margin: 0 0 calc(var(--pas) / 2); }
   .relier { gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- iPhone et iPad ---------- */
+html { -webkit-text-size-adjust: 100%; }
+button, input { touch-action: manipulation; }              /* pas de zoom au double toucher */
+button { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+input { -webkit-appearance: none; }
+input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; } /* Safari pâlit les réponses corrigées */
+.installer { background: #eef1fb; border: 2px solid var(--ligne); border-radius: 6px; padding: 12px 18px; margin-bottom: var(--pas); font-size: 17px; line-height: 1.5; }
+.installer p { margin: 0; }
+/* Téléphones : les tableaux larges défilent dans leur cadre, les cahiers se rangent par deux */
+@media (max-width: 700px) {
+  .retiens table, .tableau { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .retiens td, .retiens th { padding: 2px 8px; }
+  .question, .trou-texte, .btn-choix, .jeton { overflow-wrap: break-word; word-wrap: break-word; }
+  .btn-choix, .case { min-width: 0; }
+  .champ { max-width: 100%; }
+}
+@media (max-width: 480px) {
+  .cahiers { grid-template-columns: 1fr 1fr; gap: 26px 16px; }
+  .cahier { min-height: 160px; }
+  .cahier .autocollants { right: -5px; } .cahier .medaille { right: -2px; width: 54px; height: 68px; }
+  .etape { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; padding: 10px; }
+  .etape .score { font-size: 14px; } .etape .score b { font-size: 18px; }
+  .lecon { gap: 8px; } .lecon .titre { min-width: 0; font-size: 19px; overflow-wrap: break-word; }
+  .niv-mini { letter-spacing: 0; font-size: 18px; }
+  .cahier .etiquette { left: 22px; right: 8px; padding: 4px 8px 6px; }
+  .cahier .etiquette .eleve { font-size: 11px; white-space: nowrap; overflow: hidden; }
+  .cahier .jauge { left: 24px; right: 8px; bottom: 10px; font-size: 12px; }
+}
+/* Encoche et barre du bas */
+@supports (padding: env(safe-area-inset-top)) {
+  :root { --marge-x: calc(112px + env(safe-area-inset-left)); }
+  #app {
+    padding-top: calc(var(--pas) + env(safe-area-inset-top));
+    padding-right: calc(24px + env(safe-area-inset-right));
+    padding-bottom: calc(var(--pas) * 3 + env(safe-area-inset-bottom));
+  }
+  @media (max-width: 700px) {
+    :root { --marge-x: calc(40px + env(safe-area-inset-left)); }
+    #app { padding-right: calc(14px + env(safe-area-inset-right)); }
+  }
+}

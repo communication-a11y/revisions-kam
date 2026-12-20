@@ -34,8 +34,12 @@ function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } cat
 
 /* ---------------- Outils ---------------- */
 var app = document.getElementById("app");
+// iPhone et iPad (l'iPad se présente comme un Mac, mais avec un écran tactile).
+var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+var INSTALLEE = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
 function h(tag, attrs) {
   var el = document.createElement(tag);
+  if (tag === "input") el.setAttribute("autocorrect", "off"); // sinon l'iPhone corrige les fautes à la place de l'élève
   if (attrs) for (var k in attrs) {
     var v = attrs[k];
     if (v == null || v === false) continue;
@@ -82,15 +86,45 @@ function egal(reponse, attendues, ex) {
   });
 }
 
+var enLecture = null; // garde la phrase en mémoire : Safari coupe la lecture si elle est libérée
+function voixFrancaise() {
+  var voix = speechSynthesis.getVoices().filter(function (v) { return /^fr/i.test(v.lang); });
+  if (!IOS) return voix[0];
+  // Sur iOS, les premières voix de la liste (Eddy, Flo, Grand-mère…) sont des voix robotiques : on préfère les voix naturelles de France.
+  function note(v) {
+    var n = /^fr[-_]FR/i.test(v.lang) ? 4 : 0;
+    if (/premium|enhanced|améliorée/i.test(v.name + v.voiceURI)) n += 2;
+    if (/eloquence/i.test(v.voiceURI) || /^(Eddy|Flo|Grand|Jacques|Reed|Rocko|Sandy|Shelley)/i.test(v.name)) n -= 10;
+    return n;
+  }
+  return voix.sort(function (a, b) { return note(b) - note(a); })[0];
+}
 function parler(texte) {
   if (!("speechSynthesis" in window)) return false;
-  speechSynthesis.cancel();
-  var u = new SpeechSynthesisUtterance(texte);
+  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+  var u = enLecture = new SpeechSynthesisUtterance(texte);
   u.lang = "fr-FR"; u.rate = 0.8;
-  var voix = speechSynthesis.getVoices().filter(function (v) { return /^fr/i.test(v.lang); });
-  if (voix.length) u.voice = voix[0];
+  var v = voixFrancaise();
+  if (v) u.voice = v;
   speechSynthesis.speak(u);
   return true;
+}
+if (IOS) {
+  // iOS n'autorise la voix qu'après un premier toucher : on la débloque à ce moment-là, pour que les dictées se lisent seules.
+  document.addEventListener("click", function debloquer() {
+    document.removeEventListener("click", debloquer, true);
+    if ("speechSynthesis" in window) { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); }
+  }, true);
+  document.addEventListener("touchstart", function () {}, { passive: true }); // active l'effet « appuyé » des boutons
+}
+/* Sur iPhone et iPad, Safari efface les progrès après 7 jours sans visite, sauf si l'application est sur l'écran d'accueil. */
+function conseilInstallation() {
+  var vu = false; try { vu = localStorage.getItem("kam-conseil-ios") === "1"; } catch (e) {}
+  if (!IOS || INSTALLEE || vu) return null;
+  var bloc = h("div", { class: "installer" },
+    h("p", null, h("strong", null, "Pour les parents. "), "Avant de commencer, installez l'application : touchez le bouton Partager de Safari, puis « Sur l'écran d'accueil ». Ouvrez-la ensuite depuis son icône. Sans cela, les progrès peuvent s'effacer au bout d'une semaine sans visite."),
+    h("button", { class: "lien", onclick: function () { try { localStorage.setItem("kam-conseil-ios", "1"); } catch (e) {} bloc.parentNode.removeChild(bloc); } }, "Ne plus afficher"));
+  return bloc;
 }
 
 function etoilesPour(score) { return score >= 0.9 ? 3 : score >= SEUIL ? 2 : score >= 0.5 ? 1 : 0; }
@@ -136,7 +170,7 @@ var MEDAILLE = '<svg class="medaille" viewBox="0 0 66 82"><path d="M18 2h12l6 30
 function ajusterEtiquettes(racine) { // le nom tient toujours sur une ligne, quelle que soit la largeur de l'écran
   [].forEach.call(racine.querySelectorAll(".etiquette .nom"), function (el) {
     var t = 24; el.style.fontSize = t + "px";
-    while (el.scrollWidth > el.clientWidth + 1 && t > 14) { t--; el.style.fontSize = t + "px"; }
+    while (el.scrollWidth > el.clientWidth + 1 && t > 10) { t--; el.style.fontSize = t + "px"; }
   });
 }
 function lecMaitrisee(l) { var n = niveauxDe(l).length; var inf = n ? infoNiveau(l.id, n - 1) : null; return !!(inf && inf.best >= SEUIL); }
@@ -164,7 +198,7 @@ function ecranAccueil() {
   vider();
   var dues = erreursDues();
   var h1 = h("h1", null, "Bonjour " + etat.prenom + " !");
-  ajouter(app, [barre(), h1]);
+  ajouter(app, [barre(), conseilInstallation(), h1]);
   ajouter(app, h("p", null, LECONS.length ? "Choisis un cahier pour réviser une leçon." : "Aucune leçon pour le moment."));
   if (dues.length) {
     ajouter(app, h("button", { class: "revoir", onclick: function () { lancerSession(seriesRevision(), "Mes erreurs à revoir", "#/"); } },
@@ -474,7 +508,7 @@ var TYPES = {
       var m = morceau.match(/^\[([^\]]+)\]$/);
       if (!m) { p.appendChild(h("span", { html: morceau })); return; }
       var rep = m[1].split("|");
-      var c = h("input", { class: "champ", type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false", size: Math.max(4, rep[0].length + 1),
+      var c = h("input", { class: "champ", type: "text", inputmode: ex.nombre ? "decimal" : "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false", size: Math.max(4, rep[0].length + 1),
         oninput: function () { pret(champs.every(function (x) { return x.value.trim() !== ""; })); } });
       c._rep = rep; champs.push(c); p.appendChild(c);
     });
